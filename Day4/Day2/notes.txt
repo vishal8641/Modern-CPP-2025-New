@@ -1,0 +1,28 @@
+Composition
+    one object is present in another object is called Composition
+    -has a relationship is present
+    -before deleting parent object then first destroy child after parent is destroyed
+
+BEST PRACTICE for auto keyword:
+        1) don't use auto when you have nno idea what exactly will be replaced in place of auto
+        2) always verify wheather auto can be used where you are using it (context)
+            Magic(auto n1){(only allowed in c++20)}
+
+
+
+#Part 1: CPP topics but modern cpp style
+    member list initialization
+    defaulted & deleted constructor
+    uniform initialization
+    in-class initialization
+    enum class
+    for - each
+    constructor delegation
+    using keyword
+    for each loop
+    override
+    auto
+    decltype
+    rvalue
+    lvalue
+    noexcept

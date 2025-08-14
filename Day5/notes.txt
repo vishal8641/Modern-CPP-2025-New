@@ -1,0 +1,127 @@
+#encapsulation : Hide internal representation of the object from any party/entity/line of code 
+                outside the class. You can use data is by simply providing member function as layer 
+                between data and outside world
+
+#data-binding : The concept of relating/binding member function with data member
+
+#Abstraction : Hiding the implementation details of a behaviour(function) so that
+                a) it allows programmers to reimplement a functionality in a
+                different way down the class hierarchy by overriding in child classes
+
+                b)by using Abstraction we can talk in "ABSTRACTION" term while explaining 
+                behaviour
+
+Create a banking system where I can record Customer details, Account Details, Card Details
+and cheque details. account may have sub categories
+Expected Operations are: ability to create new account
+Find details of an account based on ID, Calculate min, max, total or print details of cheque based 
+on cheque number, etc.
+
+
+GOOD PROGRAMMING
+Tips:
+    1)Read the problem statement completely twice at least before doing things
+    2)Compile program only when it is fully completed
+    3)always work on individual functions only
+        Breakdown entire solution into small small sections!
+    4)Always draw a diagram
+    5)Spend more time in designing the solution for each functionality rather than implementing
+
+
+
+VIRTUAL FUNCTION
+Scenario 1: I want to model some data. Bind members with accessible 
+            perform basic Operations
+
+            -Create a simple class
+            -Bind data member functions. Keep all data private
+
+Scenario 2: I want to create types and subtypes so that I can generalize implement specific solutions
+            for specific sub categories.
+            
+            -create a parent class and appropriate child class then, ask the following questions:
+                a) Are all methos implemented in all classes?
+                    -If yes, no need for virtual functions
+                b)Are we going to create objects of multiple child classes and store
+                 the together in the same container?
+                    -If yes, we need to use upcasting.
+                    -Base class methods must be marked as virtual
+                    -Destructor must be marked as virtual
+                c)Do we need to make the base class abstract / Do we need to prevent instantiation (object creation for base class?)
+                    -Make sure at least one method in parent is marked as pure virtual.
+                d)I'm not very sure if method will be overriden. maybe in future not sure currently
+
+
+Rule 1: For a class that conatains virtual method a virtual table is created in memory this table has 
+    addresses for virtual method functions
+
+class A VTable
+[A::Display()::0x100H]
+0x777H ---> vptr
+
+Rule 2: If a class inherits from a parent class that also contain a vtable , the child will also 
+        implement its own vtable
+
+        A* ptr  = new B();
+        ptr->Display(); // latest display whenever
+        ptr->test(); // A test;
+
+        Step 1: verify where is Display()
+            -go to class whose type is ptr's type
+            -go to a class . verify whether this function is at least declared in class A
+        Step 2: Verify is the method is non-virtual. If yes, call the function
+            For non virtual function what ever is type of LHS then that class is called
+            if function is virtual, proceed to step 3
+        Step 3: Now find the type of RHS 
+                -Find the vtable for object and call function based ON ENTRY IN VTABLE
+
+parent *ptr = new child();   --------->upcasting
+child *ch = dynamic_cast<child*> (ptr);   --------->downcasting (dynamic cast)
+
+
+ASSUME : pointer is of parent type
+ 1: I want to call fn. fn exists in parent , fn also exists in child but fn is non virtual
+ you can use ptr->fn()       //this will call parent fn
+ YOU CAN USE DYNAMIC CAST TO CONVERT PTR INTO CHILD TYPE AND THEN CALL CHILD::fn
+
+ 2:I want to call fn. fn exists in parent , fn not exists in child but fn is non virtual
+ you can use ptr->fn()    //this call parent fn
+ YOU SHOULD NOT USE DYNAMIC CAST BECAUSE METHOD DOES NOT EXISTS IN CHILD SO NO NEED TO USE DOWNCAST
+
+ 3:I want to call fn. fn not exists in parent , fn exists in child but fn is non virtual
+ you can use ptr->fn()
+ PARENT POINTER IS PRACTICALLY USELESS. YOU HAVE TO DO DYNAMIC CAST
+
+ 4:i want to call fn. fn exists in parent , fn also exists in child but fn is virtual
+ you can use ptr->fn()
+    compiler will call the most derived version of fn from the ineritance hierarchy
+
+        PARENT
+        /   \
+       /     \
+      C1     C2
+    PARENT *p = new CHILD2();
+
+
+
+ERROR DETECTION
+1) Identifier not declared in scope
+    -Fucntion name being used does not appeared in declared symbols.
+    -Variable declared does not appear in available name.
+
+2) Unidentified reference to <function-name>
+    -The function defination/body does not exist!
+
+3) error : redefined <function-name>/<class-name>
+    -If you have not included header guard.
+    -multiple #include for same file.
+
+4) too few arguments to function / too many arguments to function
+    -by sending non-sufficent arguments to the functions.
+
+5) Invalid initialization of reference of type <type-name>
+    -provided different data type value to the function.
+
+6) No matching fucntion for call
+    -parameters are not matching as per the function defination.
+

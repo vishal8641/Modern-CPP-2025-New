@@ -1,0 +1,53 @@
+Abstraction
+ - Not providing implementation details so that 
+    a) it can be provided at a later point in the code hierarchy
+    b) we can explain functionality without significant focus on implementation details
+
+Inheritance
+    - Either you specializa the implementation for  a specific subcategory
+        OR
+    - you develop logic which can be generalized to many types
+Polymorphism
+    -
+
+Class and Objects
+
+composition
+
+agrregation
+
+association
+
+
+necessary condition for object oriented language:
+ -there should be a way to model a data
+ -there should be a way to represent state of something.
+ -you should be able to execute functions based on type of data.
+
+ parameterized constructor is used to set the values of object for the first time
+ getter and setter are used to get and set the values after object is created
+
+
+ Const
+    Rule 1: Const applied to the token on its immediate left.
+    If there is nothing to the left of const, apply const on the token to its immediate right
+
+    Rule 2: pointer symbol * is considered a seperate token
+
+
+Training Outline
+    part 1: Essentials of Modern cpp
+        -cpp but modern style
+    part 2: functional programming in modern cpp
+
+    part 3: concurrency in modern cpp and cpp 17
+
+    part 4: stl ultra pro max
+
+Books:
+    C++ the complete reference
+    effective modern c++ scott meyers
+    c++ templetes reference
+
+Threading
+    concurrency in action

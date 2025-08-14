@@ -1,0 +1,55 @@
+UML NOTATION
+
+1) CLASS DIAGRAM : https://developer.ibm.com/articles/the-class-diagram/
+Inheritance
+    Arrow head points towards base class and that is unfilled
+    - is a relationship
+
+Association
+    simple solid line indicate association
+    both class can access the functions of each other
+    bi-directional association
+
+Uni-Directional Association
+    a solid line with an open arrawhead(Not the closed arrowhead, or triangle , used to indicate Inheritance)
+
+Interface
+    Interface is written on class and lines are dotted
+
+Aggregation
+    child class instance can outlive its parent class
+    diamond is not filled in notation
+
+Composition
+     child class's instance lifecycle is dependent on the parent class's instance lifecycle
+     Diamond is filled in notation
+
+Reflexive Association
+
+
+2) USECASE DIAGRAM
+
+Actor
+Usecases
+include
+extend
+system boundary
+
+3) ACTIVITY DIAGRAM
+
+Patition
+Swimlane
+Initial Node/start
+Action
+Activity Final Node / End of Activity
+Decision Node
+Fork & join Node
+
+
+4) SEQUENCE DIAGRAM
+    to show the interaction between objects in the sequential order that those interaction occur
+
+    Diagram label
+    Lifetime
+    Dotted line
+    solid line 

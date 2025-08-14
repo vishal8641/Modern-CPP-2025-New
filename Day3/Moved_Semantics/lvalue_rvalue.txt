@@ -1,0 +1,58 @@
+
+4 tokens
+
+int //data-type
+n1 //identifier name given by the programmer
+= //assignment operator
+10 //rvalue (integer literal)
+
+
+
+SCENARIO
+
+Main(){
+    Magic();
+}
+
+Scenario 1: Design the function to accept lvalue and rvalue both.Allow copy of lvalue and assignment of rvalue
+    void Magic(std::vector<int> val)
+    Example :
+        Magic(std::vector<int> {1,2,3}); //assign to val
+    Example :
+        std::vector<int> v1 {1,2,3,4,5};
+        Magic(v1); //v1's 24 bytes(pointer) copy to val
+        //copy constructor, We are constructing val by using v1
+
+Scenario 2: lvalue to be accepted by referenece. No rvalue(temporaries, no ownership transfer)
+            No copy of data. Data should become accessoble in Magic
+
+            void Magic( std::vector<int>& val);
+
+        Example: 
+            std::vector<int> v1 {1,2,3,4,5};
+            Magic(v1);
+            Magic(std::vector<int> {1,2,3,4,5}); //compile time error
+
+Scenario 3: I only want a single copy of data.
+            I only want rvalue so that user cannot create duplicate values in caller function (Main)
+            Data should not be owned by main that is ownership is handovered
+            
+            void Magic( std::vector<int>&& val);
+
+        Example: 
+            std::vector<int> v1 {1,2,3,4,5};
+            Magic(v1); //by referenece, compile time error
+            Magic(std::vector<int> {1,2,3,4,5}); //okay!
+            Magic(std::move(v1)); //okay!!
+
+Scenario 4: I want to design a function where lvalue are accepted by referenece
+            I also want rvalue accepted by assignment
+
+
+            void Magic( const std::vector<int>& val);
+
+        Example: 
+            std::vector<int> v1 {1,2,3,4,5};
+            Magic(v1); //okay
+            Magic(std::vector<int> {1,2,3,4,5}); //okay
+            Magic(std::move(v1)); //okay
